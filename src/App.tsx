@@ -21,6 +21,10 @@ import {
   Settings,
   Bell,
   Instagram,
+  Facebook,
+  Twitter,
+  Mail,
+  MapPin,
   Smartphone,
   Shield,
   Upload,
@@ -64,21 +68,21 @@ const Navbar = ({ onLegalClick }: { onLegalClick: (panel: 'privacy' | 'terms') =
 
   return (
     <nav className={cn(
-      "fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-6",
-      isScrolled ? "bg-[#050505]/80 backdrop-blur-2xl border-b border-white/5 py-4" : "bg-transparent"
+      "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
+      isScrolled ? "bg-[#050505]/80 backdrop-blur-2xl border-b border-white/5 py-4" : "bg-transparent py-6"
     )}>
       <div className="container-custom flex items-center justify-between">
-        <div className="flex items-center gap-3 group cursor-pointer">
-          <Logo className="w-9 h-9 transition-transform duration-500 group-hover:rotate-12" />
-          <span className="text-xl font-bold text-white tracking-tight">TrackMark</span>
+        <div className="flex items-center gap-2.5 group cursor-pointer">
+          <Logo className="w-8 h-8 transition-transform duration-500 group-hover:rotate-12" />
+          <span className="text-lg font-bold text-white tracking-tight">TrackMark</span>
         </div>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-10 text-sm font-semibold text-gray-400">
-          <a href="#features" className="hover:text-white transition-colors">Features</a>
-          <a href="#pricing" className="hover:text-white transition-colors">Pricing</a>
-          <a href="#faq" className="hover:text-white transition-colors">FAQ</a>
-          <a href="#lead-form" className="btn-primary py-2.5 px-6 rounded-lg">
+        <div className="hidden md:flex items-center gap-8 text-[13px] font-semibold text-gray-400">
+          <a href="#features" className="hover:text-white transition-colors duration-300">Features</a>
+          <a href="#pricing" className="hover:text-white transition-colors duration-300">Pricing</a>
+          <a href="#faq" className="hover:text-white transition-colors duration-300">FAQ</a>
+          <a href="#lead-form" className="btn-primary py-2.5 px-6 rounded-xl">
             Get Free Setup
           </a>
         </div>
@@ -356,182 +360,218 @@ export default function App() {
       <Navbar onLegalClick={(panel) => setActivePanel(panel)} />
 
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.08)_0%,transparent_70%)] pointer-events-none" />
-        <div className="absolute -top-24 -left-24 w-96 h-96 bg-emerald-neon/10 blur-[120px] rounded-full pointer-events-none" />
+      <motion.section 
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1 }}
+        className="relative pt-32 pb-16 md:pt-48 md:pb-32 lg:pt-56 overflow-hidden"
+      >
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.05)_0%,transparent_70%)] pointer-events-none" />
+        <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-emerald-neon/5 blur-[120px] rounded-full pointer-events-none opacity-50" />
         
-        <div className="container-custom grid lg:grid-cols-2 gap-20 items-center relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1] }}
-          >
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-emerald-neon/10 border border-emerald-neon/20 text-emerald-neon text-[11px] font-bold uppercase tracking-widest mb-8">
-              <Zap className="w-4 h-4" />
-              Next-Gen Gym Management
-            </div>
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-8 leading-[1.1] text-white">
-              Run Your Gym Like a <span className="text-emerald-neon text-gradient">Business</span>
-            </h1>
-            <p className="text-base md:text-lg text-gray-400 mb-12 max-w-lg leading-relaxed">
-              Track members, payments, attendance and growth — all in one powerful dashboard designed for modern fitness facilities.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-5">
-              <a 
-                href="https://wa.me/+919372284941?text=Hi%20I%20want%20to%20know%20more%20about%20TrackMark"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary"
+        <div className="container-custom relative z-10">
+          <div className="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
+            <div className="flex-1 text-center lg:text-left">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.1 }}
               >
-                <MessageCircle className="w-5 h-5" />
-                Chat on WhatsApp
-              </a>
-              <a 
-                href="#lead-form"
-                className="btn-secondary"
-              >
-                Get Free Setup
-                <ArrowRight className="w-5 h-5" />
-              </a>
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-neon/10 border border-emerald-neon/20 text-emerald-neon text-[10px] font-bold uppercase tracking-widest mb-8">
+                  <Zap className="w-3.5 h-3.5" />
+                  Performance Management for Modern Gyms
+                </div>
+                <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-8 leading-[1.05] text-white">
+                  Run Your Gym Like a <span className="text-emerald-neon text-gradient">Business</span>
+                </h1>
+                <p className="text-base md:text-lg text-gray-400 mb-10 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                  The all-in-one operating system for fitness facilities. Track members, automate payments, and scale your brand with confidence.
+                </p>
+                <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                  <a 
+                    href="https://wa.me/919372284941?text=Hi%20I%20want%20to%20know%20more%20about%20TrackMark"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary w-full sm:w-auto"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    Chat on WhatsApp
+                  </a>
+                  <a 
+                    href="#lead-form"
+                    className="btn-secondary w-full sm:w-auto"
+                  >
+                    Get Free Setup
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                </div>
+              </motion.div>
             </div>
-          </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, delay: 0.2 }}
-          >
-            <DashboardPreview />
-          </motion.div>
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.3 }}
+              className="flex-1 w-full max-w-2xl lg:max-w-none"
+            >
+              <DashboardPreview />
+            </motion.div>
+          </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Problem Section */}
-      <section className="section-padding bg-white/[0.01] relative overflow-hidden">
-        <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-emerald-neon/5 blur-[120px] rounded-full pointer-events-none" />
+      <motion.section 
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 1 }}
+        className="section-padding bg-white/[0.01] relative overflow-hidden"
+      >
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/5 to-transparent" />
+        <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-emerald-neon/5 blur-[120px] rounded-full pointer-events-none opacity-30" />
+        
         <div className="container-custom">
           <div className="text-center mb-20">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6 tracking-tight text-white">The Cost of Manual Management</h2>
-            <p className="text-gray-400 max-w-2xl mx-auto text-base md:text-lg leading-relaxed">Running a gym is hard enough. Don't let outdated systems hold you back from scaling.</p>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 tracking-tight text-white">The Cost of Staying Static</h2>
+            <p className="text-gray-400 max-w-2xl mx-auto text-base md:text-lg leading-relaxed px-4">
+              Don't let manual processes and outdated systems cap your growth potential.
+            </p>
           </div>
           
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
             {[
-              { icon: AlertCircle, title: "Missed Payments", desc: "Revenue loss from expired memberships you didn't catch." },
-              { icon: Users, title: "Manual Tracking", desc: "Wasting hours on spreadsheets instead of coaching members." },
-              { icon: BarChart3, title: "No Insights", desc: "Blindly running the business without knowing your growth stats." },
-              { icon: Clock, title: "Time Wasted", desc: "Repetitive admin tasks that could be fully automated." }
+              { icon: AlertCircle, title: "Missed Revenue", desc: "Untracked expirations mean lost membership dues every month." },
+              { icon: Users, title: "Manual Overload", desc: "Hours wasted on spreadsheets instead of focusing on members." },
+              { icon: BarChart3, title: "Vision Gap", desc: "Operating without real-time data on your retention and growth." },
+              { icon: Clock, title: "Inefficient Flow", desc: "Slow check-ins and billing cycles that frustrate your staff." }
             ].map((item, i) => (
               <motion.div 
                 key={i}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.5 }}
-                className="p-8 rounded-2xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.04] transition-all duration-300 group"
+                transition={{ delay: i * 0.1, duration: 0.6 }}
+                className="p-8 rounded-3xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.04] transition-all duration-300 group neon-glow"
               >
-                <div className="w-12 h-12 bg-red-500/10 rounded-xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
-                  <item.icon className="text-red-500/80 w-6 h-6" />
+                <div className="w-12 h-12 bg-red-400/5 rounded-2xl flex items-center justify-center mb-8 border border-red-400/10 transition-colors">
+                  <item.icon className="text-red-400/60 w-5 h-5" />
                 </div>
-                <h3 className="text-xl font-bold mb-3 text-white">{item.title}</h3>
-                <p className="text-sm text-gray-400 leading-relaxed">{item.desc}</p>
+                <h3 className="text-lg font-bold mb-3 text-white">{item.title}</h3>
+                <p className="text-sm text-gray-500 leading-relaxed">{item.desc}</p>
               </motion.div>
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Solution Section */}
-      <section className="section-padding relative overflow-hidden">
-        <div className="absolute top-1/2 left-0 w-[500px] h-[500px] bg-emerald-neon/5 blur-[120px] rounded-full pointer-events-none" />
-        <div className="container-custom grid lg:grid-cols-2 gap-20 items-center">
+      <motion.section 
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 1 }}
+        className="section-padding relative overflow-hidden"
+      >
+        <div className="absolute top-1/2 left-0 w-[600px] h-[600px] bg-emerald-neon/5 blur-[150px] rounded-full pointer-events-none opacity-40" />
+        <div className="container-custom grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <h2 className="text-3xl md:text-5xl font-bold mb-8 leading-tight tracking-tight text-white">
+            <h2 className="text-3xl md:text-5xl font-bold mb-8 leading-[1.1] tracking-tight text-white max-w-lg">
               TrackMark: The <span className="text-emerald-neon text-gradient">Smarter</span> Way to Scale
             </h2>
-            <div className="space-y-8 max-w-xl">
+            <div className="space-y-6 md:space-y-8 max-w-xl">
               {[
-                "Centralized dashboard for all your facilities",
-                "Automated renewal alerts & payment reminders",
-                "Real-time member attendance tracking",
-                "Clean, intuitive UI that your staff will love"
-              ].map((text, i) => (
+                { title: "Centralized Dashboard", desc: "One interface to control every location and staff member." },
+                { title: "Automated Continuity", desc: "WhatsApp alerts and payment reminders sent on autopilot." },
+                { title: "Real-time Auditing", desc: "Biometric and QR-based tracking for precise attendance data." },
+                { title: "Elite Experience", desc: "A sleek interface that reflects the quality of your brand." }
+              ].map((item, i) => (
                 <motion.div 
                   key={i} 
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className="flex items-start gap-5"
+                  className="flex items-start gap-4"
                 >
-                  <div className="mt-1 w-6 h-6 bg-emerald-neon/10 rounded-full flex items-center justify-center flex-shrink-0 border border-emerald-neon/20">
+                  <div className="mt-1 w-6 h-6 bg-emerald-neon/10 rounded-full flex items-center justify-center flex-shrink-0 border border-emerald-neon/20 shadow-lg shadow-emerald-neon/5">
                     <CheckCircle2 className="text-emerald-neon w-3.5 h-3.5" />
                   </div>
-                  <p className="text-base md:text-lg text-gray-300 leading-relaxed">{text}</p>
+                  <div>
+                    <h4 className="font-bold text-white mb-1 text-base">{item.title}</h4>
+                    <p className="text-sm text-gray-500 leading-relaxed">{item.desc}</p>
+                  </div>
                 </motion.div>
               ))}
             </div>
           </motion.div>
           
-          <div className="grid grid-cols-2 gap-8 relative">
-            <div className="absolute inset-0 bg-emerald-neon/5 blur-[100px] rounded-full pointer-events-none" />
-            <div className="space-y-8 pt-16">
-              <div className="glass-card p-6 border-white/5 group">
-                <LayoutDashboard className="text-emerald-neon mb-5 w-6 h-6" />
-                <h4 className="font-bold text-base mb-4 text-white">Unified View</h4>
+          <div className="grid grid-cols-2 gap-6 md:gap-10 relative">
+            <div className="absolute inset-0 bg-emerald-neon/5 blur-[120px] rounded-full pointer-events-none" />
+            <div className="space-y-6 md:space-y-10 pt-16">
+              <div className="glass-card p-6 md:p-8 border-white/5 group neon-glow">
+                <LayoutDashboard className="text-emerald-neon mb-6 w-7 h-7" />
+                <h4 className="font-bold text-base mb-5 text-white">Unified View</h4>
                 <div className="h-2 w-full bg-white/5 rounded-full overflow-hidden">
                   <motion.div 
                     initial={{ width: 0 }}
-                    whileInView={{ width: '75%' }}
+                    whileInView={{ width: '85%' }}
                     transition={{ duration: 1.5, delay: 0.3 }}
-                    className="h-full bg-emerald-neon shadow-[0_0_10px_rgba(16,185,129,0.5)]" 
+                    className="h-full bg-emerald-neon shadow-[0_0_15px_rgba(16,185,129,0.5)]" 
                   />
                 </div>
               </div>
-              <div className="glass-card p-6 group">
-                <Users className="text-blue-400 mb-5 w-6 h-6" />
-                <h4 className="font-bold text-base mb-4 text-white">Member CRM</h4>
-                <p className="text-[11px] text-gray-500 font-bold uppercase tracking-widest">Active: 450 • New: 12</p>
+              <div className="glass-card p-6 md:p-8 group hover:bg-white/[0.04]">
+                <Users className="text-blue-400 mb-6 w-7 h-7" />
+                <h4 className="font-bold text-base mb-4 text-white uppercase tracking-tight">Active Members</h4>
+                <div className="text-3xl font-bold text-white tracking-tighter">450 <span className="text-emerald-neon text-xs font-bold bg-emerald-neon/10 px-2 py-0.5 rounded-full">+12</span></div>
               </div>
             </div>
-            <div className="space-y-8">
-              <div className="glass-card p-6 group">
-                <CreditCard className="text-purple-400 mb-5 w-6 h-6" />
-                <h4 className="font-bold text-base mb-4 text-white">Payments</h4>
-                <p className="text-[11px] text-gray-500 font-bold uppercase tracking-widest">Pending: ₹1,200</p>
+            <div className="space-y-6 md:space-y-10">
+              <div className="glass-card p-6 md:p-8 group hover:bg-white/[0.04]">
+                <CreditCard className="text-purple-400 mb-6 w-7 h-7" />
+                <h4 className="font-bold text-base mb-4 text-white uppercase tracking-tight">Revenue</h4>
+                <div className="text-3xl font-bold text-white tracking-tighter">₹2.4M</div>
               </div>
-              <div className="glass-card p-6 border-white/5 group">
-                <Bell className="text-emerald-neon mb-5 w-6 h-6" />
-                <h4 className="font-bold text-base mb-4 text-white">Automations</h4>
-                <div className="flex gap-2.5">
-                  {[1,2,3,4].map(i => <div key={i} className="w-2 h-2 rounded-full bg-emerald-neon/40 animate-pulse" style={{ animationDelay: `${i * 0.2}s` }} />)}
+              <div className="glass-card p-6 md:p-8 border-white/5 group neon-glow">
+                <Bell className="text-emerald-neon mb-6 w-7 h-7" />
+                <h4 className="font-bold text-base mb-5 text-white">Alerts Sent</h4>
+                <div className="flex gap-3">
+                  {[1,2,3,4,5].map(i => <div key={i} className="w-2.5 h-2.5 rounded-full bg-emerald-neon/40 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.3)]" style={{ animationDelay: `${i * 0.2}s` }} />)}
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Features Section */}
-      <section id="features" className="section-padding relative overflow-hidden bg-[#050505]">
+      <motion.section 
+        id="features" 
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 1 }}
+        className="section-padding relative overflow-hidden bg-[#050505]"
+      >
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.05)_0%,transparent_70%)] pointer-events-none" />
         
         <div className="container-custom relative z-10">
           <div className="text-center mb-24">
-            <h2 className="text-4xl md:text-6xl font-bold mb-8 tracking-tight text-white">
-              Powerful Features Built for <span className="text-emerald-neon text-gradient">Gym Owners</span>
+            <h2 className="text-3xl md:text-6xl font-bold mb-8 tracking-tight text-white">
+              Everything You Need <br/>to <span className="text-emerald-neon text-gradient">Dominate</span>
             </h2>
-            <p className="text-gray-400 text-base md:text-lg leading-relaxed max-w-2xl mx-auto">
-              Everything you need to manage and grow your fitness facility in one powerful, intuitive platform.
+            <p className="text-gray-400 text-base md:text-lg leading-relaxed max-w-2xl mx-auto px-4">
+              Powerful tools engineered to simplify complex operations and maximize member retention.
             </p>
           </div>
           
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
             {[
               { 
                 icon: ShieldCheck, 
@@ -539,29 +579,29 @@ export default function App() {
                 desc: "Secure your facility with automated entry tracking and QR-based member check-ins." 
               },
               { 
-                icon: CreditCard, 
-                title: "Automated Billing", 
-                desc: "Say goodbye to manual tracking. Automated invoices and payment reminders for every member." 
+                icon: Zap, 
+                title: "Automated Renewals", 
+                desc: "Say goodbye to manual tracking. Automated invoices and payment reminders sent on autopilot." 
               },
               { 
                 icon: Smartphone, 
-                title: "Member Mobile App", 
-                desc: "Give your members a premium experience with a dedicated app for progress tracking and renewals." 
+                title: "Branded Experience", 
+                desc: "Give your members a premium feel with a dedicated web app for progress tracking and renewals." 
               },
               { 
                 icon: Users, 
-                title: "Staff Management", 
-                desc: "Manage your team, assign roles, and track performance with built-in staff dashboards." 
+                title: "Staff Performance", 
+                desc: "Manage your team, assign roles, and track attendance with built-in staff dashboards." 
               },
               { 
                 icon: BarChart3, 
-                title: "Advanced Analytics", 
+                title: "Growth Analytics", 
                 desc: "Make data-driven decisions with real-time insights into revenue, growth, and retention." 
               },
               { 
                 icon: Shield, 
-                title: "Enterprise Security", 
-                desc: "Your business data is protected with bank-grade encryption and daily cloud backups." 
+                title: "Enterprise Grade", 
+                desc: "Your business data is protected with bank-standard encryption and daily cloud backups." 
               }
             ].map((feature, i) => (
               <motion.div 
@@ -570,19 +610,18 @@ export default function App() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1, duration: 0.6 }}
-                whileHover={{ y: -10 }}
-                className="group p-10 rounded-3xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.04] hover:border-emerald-neon/30 transition-all duration-500 shadow-2xl shadow-black/50"
+                className="group p-8 md:p-10 rounded-3xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.04] hover:border-emerald-neon/20 transition-all duration-500 shadow-2xl neon-glow"
               >
-                <div className="w-14 h-14 rounded-2xl bg-emerald-neon/10 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-500 border border-emerald-neon/20">
-                  <feature.icon className="w-7 h-7 text-emerald-neon" />
+                <div className="w-14 h-14 rounded-2xl bg-emerald-neon/10 flex items-center justify-center mb-10 group-hover:bg-emerald-neon/20 transition-all duration-500 border border-emerald-neon/10 group-hover:scale-110 shadow-lg shadow-emerald-neon/5">
+                  <feature.icon className="w-6 h-6 text-emerald-neon" />
                 </div>
-                <h3 className="text-2xl font-bold mb-4 text-white group-hover:text-emerald-neon transition-colors">{feature.title}</h3>
-                <p className="text-gray-400 text-base leading-relaxed">{feature.desc}</p>
+                <h3 className="text-xl md:text-2xl font-bold mb-4 text-white group-hover:text-emerald-neon transition-colors tracking-tight">{feature.title}</h3>
+                <p className="text-gray-500 text-sm md:text-base leading-relaxed">{feature.desc}</p>
               </motion.div>
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Benefits Section */}
       <section id="benefits" className="section-padding relative overflow-hidden bg-black">
@@ -639,222 +678,178 @@ export default function App() {
       </section>
 
       {/* Pricing Section */}
-      <section id="pricing" className="section-padding relative overflow-hidden">
+      <motion.section 
+        id="pricing" 
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 1 }}
+        className="section-padding relative overflow-hidden"
+      >
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[radial-gradient(circle_at_top,rgba(16,185,129,0.08)_0%,transparent_50%)] pointer-events-none" />
-        <div className="container-custom">
+        <div className="container-custom relative z-10">
           <div className="text-center mb-20">
-            <h2 className="text-3xl md:text-5xl font-bold mb-6 tracking-tight text-white">Simple, Transparent Pricing</h2>
-            <p className="text-gray-400 text-base md:text-lg leading-relaxed max-w-2xl mx-auto">Choose the plan that fits your facility's size and goals.</p>
+            <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold mb-6 tracking-tight text-white">Simple, Professional Pricing</h2>
+            <p className="text-gray-400 text-base md:text-lg leading-relaxed max-w-2xl mx-auto px-4">Flexible plans designed to grow alongside your fitness business.</p>
             
             {/* Toggle Switch */}
-            <div className="mt-12 flex items-center justify-center gap-5">
-              <span className={cn("text-sm font-bold transition-colors", !isYearly ? "text-white" : "text-gray-500")}>Monthly</span>
+            <div className="mt-12 flex items-center justify-center gap-6">
+              <span className={cn("text-xs font-bold uppercase tracking-widest transition-colors duration-300", !isYearly ? "text-white" : "text-gray-600")}>Monthly</span>
               <button 
                 onClick={() => setIsYearly(!isYearly)}
-                className="w-14 h-7 bg-white/10 rounded-full p-1 relative transition-all border border-white/5"
+                className="w-14 h-7 bg-white/5 rounded-full p-1 relative transition-all border border-white/10 hover:border-white/20"
               >
                 <motion.div 
                   animate={{ x: isYearly ? 28 : 0 }}
-                  className="w-5 h-5 bg-emerald-neon rounded-full shadow-[0_0_10px_rgba(16,185,129,0.5)]"
+                  transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                  className="w-5 h-5 bg-emerald-neon rounded-full shadow-[0_0_15px_rgba(16,185,129,0.4)]"
                 />
               </button>
-              <div className="flex items-center gap-3">
-                <span className={cn("text-sm font-bold transition-colors", isYearly ? "text-white" : "text-gray-500")}>Yearly</span>
-                <span className="bg-emerald-neon/10 text-emerald-neon text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest border border-emerald-neon/20">
-                  Save Up to ₹12,000
+              <div className="flex items-center gap-4">
+                <span className={cn("text-xs font-bold uppercase tracking-widest transition-colors duration-300", isYearly ? "text-white" : "text-gray-600")}>Yearly</span>
+                <span className="bg-emerald-neon/10 text-emerald-neon text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest border border-emerald-neon/20 shadow-lg shadow-emerald-neon/5">
+                  Save 15%
                 </span>
               </div>
             </div>
           </div>
 
-          <div className="grid lg:grid-cols-3 gap-10 items-stretch max-w-7xl mx-auto">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10 items-stretch max-w-6xl mx-auto">
             {/* Starter Plan */}
             <motion.div 
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="glass-card p-10 border-white/5 flex flex-col opacity-80 hover:opacity-100 transition-all duration-500"
+              transition={{ duration: 0.7, delay: 0.1 }}
+              className="glass-card p-8 md:p-10 border-white/5 flex flex-col group"
             >
               <div className="mb-10">
-                <div className="text-gray-500 text-[10px] font-bold uppercase tracking-widest mb-3">Limited features</div>
+                <div className="text-gray-600 text-[10px] font-bold uppercase tracking-widest mb-3">Essentials</div>
                 <h3 className="text-2xl font-bold mb-4 text-white">Starter</h3>
-                <div className="flex items-baseline gap-1 mb-6">
-                  <span className="text-4xl font-bold text-white tracking-tight">
+                <div className="flex items-baseline gap-1.5 mb-6">
+                  <span className="text-4xl md:text-5xl font-bold text-white tracking-tighter">
                     ₹{isYearly ? "12,999" : "1,499"}
                   </span>
-                  <span className="text-gray-500 text-sm font-medium">/{isYearly ? "yr" : "mo"}</span>
+                  <span className="text-gray-600 text-sm font-medium">/{isYearly ? "yr" : "mo"}</span>
                 </div>
-                <p className="text-gray-500 text-sm leading-relaxed">Perfect for small studios just starting out.</p>
+                <p className="text-gray-500 text-sm leading-relaxed">Ideal for small private studios and boutiques.</p>
               </div>
               
-              <div className="space-y-8 mb-12 flex-grow">
+              <div className="space-y-10 mb-12 flex-grow">
                 <div>
-                  <h4 className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-4">Core Features</h4>
+                  <h4 className="text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-5">Membership Features</h4>
                   <ul className="space-y-4">
                     <FeatureItem text="Up to 100 Members" included />
-                    <FeatureItem text="Basic Dashboard" included />
-                    <FeatureItem text="Attendance Tracking" included />
-                  </ul>
-                </div>
-                <div>
-                  <h4 className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-4">Automation</h4>
-                  <ul className="space-y-4">
+                    <FeatureItem text="Standard Dashboard" included />
+                    <FeatureItem text="QR Attendance Tracking" included />
                     <FeatureItem text="Manual Renewals" included />
-                    <FeatureItem text="WhatsApp Integration" />
+                    <FeatureItem text="Basic Analytics" included />
                   </ul>
                 </div>
               </div>
 
               <a 
-                href="https://wa.me/+919372284941?text=Hi%2C%20I%20want%20to%20purchase%20the%20Starter%20plan" 
+                href="https://wa.me/919372284941?text=Hi%2C%20I'm%20interested%20in%20the%20TrackMark%20Starter%20plan." 
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-4 rounded-xl border border-white/10 font-bold text-sm hover:bg-white/5 transition-all text-center text-white"
+                className="btn-secondary w-full py-4 text-[13px]"
               >
-                Get Starter Plan
+                Get Started
               </a>
             </motion.div>
 
             {/* Growth Plan */}
             <motion.div 
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="glass-card p-10 border-emerald-neon/30 relative flex flex-col scale-[1.05] z-10 bg-emerald-neon/[0.03] shadow-2xl shadow-emerald-neon/10"
+              transition={{ duration: 0.7, delay: 0.2 }}
+              className="glass-card p-8 md:p-10 border-emerald-neon/20 relative flex flex-col z-10 bg-emerald-neon/[0.02] shadow-[0_20px_50px_rgba(0,0,0,0.5)] md:scale-[1.05]"
             >
-              <div className="absolute -top-5 left-1/2 -translate-x-1/2 bg-emerald-neon text-black text-[11px] font-bold uppercase tracking-widest px-6 py-1.5 rounded-full shadow-xl">
-                ⭐ Most Popular
+              <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-emerald-neon text-black text-[10px] font-bold uppercase tracking-widest px-5 py-1.5 rounded-full shadow-2xl shadow-emerald-neon/20 ring-4 ring-[#050505]">
+                Most Popular
               </div>
               
               <div className="mb-10">
-                <div className="text-emerald-neon text-[10px] font-bold uppercase tracking-widest mb-3">Best value for most gyms</div>
+                <div className="text-emerald-neon/60 text-[10px] font-bold uppercase tracking-widest mb-3">Best Value</div>
                 <h3 className="text-3xl font-bold mb-4 text-white">Growth</h3>
-                <div className="flex items-baseline gap-1 mb-6">
-                  <span className="text-5xl font-bold text-white tracking-tight">
+                <div className="flex items-baseline gap-1.5 mb-6">
+                  <span className="text-5xl md:text-6xl font-bold text-white tracking-tighter">
                     ₹{isYearly ? "32,999" : "3,499"}
                   </span>
-                  <span className="text-gray-500 text-sm font-medium">/{isYearly ? "yr" : "mo"}</span>
+                  <span className="text-gray-600 text-sm font-medium">/{isYearly ? "yr" : "mo"}</span>
                 </div>
-                {isYearly && <div className="text-emerald-neon text-xs font-bold mb-4">Save ₹9,000 annually</div>}
-                <p className="text-gray-400 text-sm leading-relaxed">Complete system for expanding facilities.</p>
+                {isYearly && <div className="text-emerald-neon text-[11px] font-bold mb-4">Save ₹9,000 annually</div>}
+                <p className="text-gray-400 text-sm leading-relaxed">Complete management system for scaling gyms.</p>
               </div>
 
-              <div className="space-y-8 mb-12 flex-grow">
+              <div className="space-y-10 mb-12 flex-grow text-left">
                 <div>
-                  <h4 className="text-[10px] font-bold uppercase tracking-widest text-emerald-neon/60 mb-4">Core Features</h4>
+                  <h4 className="text-[10px] font-bold uppercase tracking-widest text-emerald-neon/60 mb-5">Advanced Features</h4>
                   <ul className="space-y-4">
                     <FeatureItem text="Up to 500 Members" included />
-                    <FeatureItem text="Advanced Dashboard" included />
-                    <FeatureItem text="Attendance Tracking" included />
-                  </ul>
-                </div>
-                <div>
-                  <h4 className="text-[10px] font-bold uppercase tracking-widest text-emerald-neon/60 mb-4">Automation</h4>
-                  <ul className="space-y-4">
-                    <FeatureItem text="Automated Renewals" included />
-                    <FeatureItem text="WhatsApp Integration" included />
-                    <FeatureItem text="Payment Reminders" included />
-                  </ul>
-                </div>
-                <div>
-                  <h4 className="text-[10px] font-bold uppercase tracking-widest text-emerald-neon/60 mb-4">Analytics</h4>
-                  <ul className="space-y-4">
-                    <FeatureItem text="Basic analytics (renewal rate %)" included />
+                    <FeatureItem text="Pro Dashboard with Insights" included />
+                    <FeatureItem text="Automated WhatsApp Renewals" included />
+                    <FeatureItem text="Smart Payment Reminders" included />
+                    <FeatureItem text="Retention Analytics" included />
                   </ul>
                 </div>
               </div>
 
               <a 
-                href="https://wa.me/+919372284941?text=Hi%2C%20I%20want%20to%20purchase%20the%20Growth%20plan" 
+                href="https://wa.me/919372284941?text=Hi%2C%20I'm%20interested%20in%20the%20TrackMark%20Growth%20plan." 
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary w-full py-5"
+                className="btn-primary w-full py-5 text-[13px]"
               >
-                Get Growth Plan
+                Get Started
               </a>
             </motion.div>
 
             {/* Enterprise Plan */}
             <motion.div 
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="glass-card p-10 border-white/5 flex flex-col opacity-90 hover:opacity-100 transition-all duration-500"
+              transition={{ duration: 0.7, delay: 0.3 }}
+              className="glass-card p-8 md:p-10 border-white/5 flex flex-col group"
             >
               <div className="mb-10">
-                <div className="text-gray-500 text-[10px] font-bold uppercase tracking-widest mb-3">🔴 Advanced operations</div>
-                <h3 className="text-3xl font-bold mb-4 text-white">Enterprise</h3>
-                <div className="flex items-baseline gap-1 mb-6">
-                  <span className="text-5xl font-bold text-white tracking-tight">
+                <div className="text-gray-600 text-[10px] font-bold uppercase tracking-widest mb-3">Full Control</div>
+                <h3 className="text-2xl font-bold mb-4 text-white">Enterprise</h3>
+                <div className="flex items-baseline gap-1.5 mb-6">
+                  <span className="text-4xl md:text-5xl font-bold text-white tracking-tighter">
                     ₹{isYearly ? "47,999" : "4,999"}
                   </span>
-                  <span className="text-gray-500 text-sm font-medium">/{isYearly ? "yr" : "mo"}</span>
+                  <span className="text-gray-600 text-sm font-medium">/{isYearly ? "yr" : "mo"}</span>
                 </div>
-                {isYearly && <div className="text-emerald-neon text-xs font-bold mb-4">Save ₹12,000 annually</div>}
-                <p className="text-gray-400 text-sm leading-relaxed">Everything in Growth</p>
+                {isYearly && <div className="text-white/40 text-[11px] font-bold mb-4 italic">Best for Large Clubs</div>}
+                <p className="text-gray-500 text-sm leading-relaxed">For business owners running multiple locations.</p>
               </div>
 
               <div className="space-y-10 mb-12 flex-grow">
                 <div>
-                  <h4 className="text-[10px] font-bold uppercase tracking-widest text-emerald-neon mb-4 flex items-center gap-2">
-                    <span>🧠</span> Business Control Features
-                  </h4>
+                  <h4 className="text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-5">Business Intelligence</h4>
                   <ul className="space-y-4">
-                    <FeatureItem text="Staff dashboard (role-based)" included />
-                    <FeatureItem text="Multi-branch support" included className="font-bold text-white" />
-                    <FeatureItem text="Advanced analytics (Revenue, Retention)" included />
-                    <FeatureItem text="Missed renewals tracking" included />
-                  </ul>
-                </div>
-                <div>
-                  <h4 className="text-[10px] font-bold uppercase tracking-widest text-emerald-neon mb-4 flex items-center gap-2">
-                    <span>📲</span> Product-Level Features
-                  </h4>
-                  <ul className="space-y-4">
-                    <FeatureItem text="Custom branded app (APK / Web)" included className="font-bold text-white" />
-                    <FeatureItem text="Weekly WhatsApp summary reports" included />
-                    <FeatureItem text="Smart alerts (Expiring/Drop)" included />
-                  </ul>
-                </div>
-                <div>
-                  <h4 className="text-[10px] font-bold uppercase tracking-widest text-emerald-neon mb-4 flex items-center gap-2">
-                    <span>⚙️</span> Automation Power
-                  </h4>
-                  <ul className="space-y-4">
-                    <FeatureItem text="Full WhatsApp automation flows" included className="font-bold text-white" />
-                    <FeatureItem text="Follow-up reminders (1st, 2nd, final)" included />
-                    <FeatureItem text="Inactive re-engagement system" included />
-                  </ul>
-                </div>
-                <div>
-                  <h4 className="text-[10px] font-bold uppercase tracking-widest text-emerald-neon mb-4 flex items-center gap-2">
-                    <span>🎯</span> Premium Support
-                  </h4>
-                  <ul className="space-y-4">
-                    <FeatureItem text="Staff training included" included />
-                    <FeatureItem text="Priority support" included />
-                    <FeatureItem text="Monthly system optimization" included />
+                    <FeatureItem text="Unlimited Members" included />
+                    <FeatureItem text="Multi-Branch Management" included className="font-bold text-white" />
+                    <FeatureItem text="Custom WhatsApp Flows" included />
+                    <FeatureItem text="Staff KPI Dashboard" included />
+                    <FeatureItem text="Branded Client Portal" included />
                   </ul>
                 </div>
               </div>
 
-              <div className="mt-auto">
-                <p className="text-center text-[11px] font-bold text-emerald-neon/80 italic mb-8 py-3 px-4 bg-emerald-neon/5 rounded-xl border border-emerald-neon/10">
-                  “For gym owners running a business, not just a gym”
-                </p>
-                <a 
-                  href="https://wa.me/+919372284941?text=Hi%2C%20I%20want%20to%20purchase%20the%20Enterprise%20plan" 
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-4 rounded-xl border border-white/10 font-bold text-sm hover:bg-white/5 transition-all text-center text-white block"
-                >
-                  Get Enterprise Plan
-                </a>
-              </div>
+              <a 
+                href="mailto:support.trackmark@gmail.com?subject=Enterprise%20Plan%20Inquiry&body=Hi%2C%0A%0AI%27m%20interested%20in%20the%20TrackMark%20Enterprise%20plan.%20Please%20share%20more%20details%20about%20features%2C%20pricing%2C%20and%20setup.%0A%0AThanks" 
+                className="btn-secondary w-full py-4 text-[13px]"
+              >
+                Contact Sales
+              </a>
             </motion.div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Social Proof */}
       <section className="section-padding bg-black border-y border-white/5 relative overflow-hidden">
@@ -890,11 +885,22 @@ export default function App() {
       </section>
 
       {/* FAQ Section */}
-      <section id="faq" className="section-padding bg-black">
-        <div className="container-custom">
+      <motion.section 
+        id="faq" 
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 1 }}
+        className="section-padding bg-white/[0.01] relative overflow-hidden"
+      >
+        <div className="container-custom relative z-10">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-2xl md:text-3xl font-bold mb-12 text-center text-white">Frequently Asked Questions</h2>
-            <div className="space-y-2">
+            <div className="text-center mb-20">
+              <h2 className="text-3xl md:text-5xl font-bold mb-6 tracking-tight text-white leading-tight">Frequently Asked Questions</h2>
+              <p className="text-gray-400 text-sm md:text-base uppercase tracking-[0.2em] font-bold opacity-60">Everything you need to know about the platform.</p>
+            </div>
+            
+            <div className="space-y-4 md:space-y-6 max-w-3xl mx-auto">
               <AnimatePresence mode="popLayout">
                 {[
                   {
@@ -940,13 +946,13 @@ export default function App() {
                 ].slice(0, visibleFAQsCount).map((faq, i) => (
                   <motion.div
                     key={faq.question}
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0, y: 15 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.95 }}
+                    exit={{ opacity: 0, scale: 0.98 }}
                     transition={{ 
                       duration: 0.4,
-                      delay: (i % 5) * 0.1,
-                      ease: [0.23, 1, 0.32, 1]
+                      delay: (i % 5) * 0.05,
+                      ease: "easeOut"
                     }}
                     layout
                   >
@@ -959,105 +965,118 @@ export default function App() {
               </AnimatePresence>
             </div>
             
-            <div className="mt-12 text-center">
+            <div className="mt-16 text-center">
               <button
                 onClick={() => {
                   if (visibleFAQsCount >= 10) {
                     setVisibleFAQsCount(5);
+                    document.getElementById('faq')?.scrollIntoView({ behavior: 'smooth' });
                   } else {
                     setVisibleFAQsCount(prev => Math.min(prev + 5, 10));
                   }
                 }}
-                className="btn-secondary px-8 py-3 rounded-xl font-bold text-sm transition-all active:scale-95"
+                className="btn-secondary px-10 py-4 text-[13px]"
               >
                 {visibleFAQsCount >= 10 ? "Show Less" : "Load More Questions"}
+                <motion.div
+                  animate={{ rotate: visibleFAQsCount >= 10 ? 180 : 0 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <ArrowRight className="w-4 h-4 rotate-90" />
+                </motion.div>
               </button>
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Lead Form Section */}
-      <section id="lead-form" className="section-padding relative overflow-hidden">
+      <motion.section 
+        id="lead-form" 
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 1 }}
+        className="section-padding relative overflow-hidden"
+      >
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.05)_0%,transparent_70%)] pointer-events-none" />
         <div className="container-custom relative z-10">
-          <div className="max-w-5xl mx-auto">
-            <div className="glass-card p-8 md:p-16 border-white/5 relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-neon/5 blur-[100px] rounded-full pointer-events-none" />
+          <div className="max-w-4xl mx-auto">
+            <div className="glass-card p-10 md:p-20 border-white/5 relative overflow-hidden text-center md:text-left">
+              <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-emerald-neon/5 blur-[120px] rounded-full pointer-events-none" />
               
               {isSubmitted ? (
                 <motion.div 
-                  initial={{ opacity: 0, scale: 0.95 }}
+                  initial={{ opacity: 0, scale: 0.98 }}
                   animate={{ opacity: 1, scale: 1 }}
                   className="text-center py-10"
                 >
-                  <div className="w-20 h-20 bg-emerald-neon/10 rounded-full flex items-center justify-center mx-auto mb-8 border border-emerald-neon/20">
+                  <div className="w-20 h-20 bg-emerald-neon/10 rounded-full flex items-center justify-center mx-auto mb-10 border border-emerald-neon/20 shadow-2xl shadow-emerald-neon/10">
                     <CheckCircle2 className="text-emerald-neon w-10 h-10" />
                   </div>
-                  <h2 className="text-3xl md:text-5xl font-bold mb-6 text-white tracking-tight">Application Received Successfully</h2>
-                  <div className="space-y-6 text-gray-400 mb-10 max-w-xl mx-auto leading-relaxed text-base md:text-lg">
-                    <p>To complete your application, please continue on WhatsApp.</p>
-                    <div className="bg-white/[0.03] p-6 rounded-2xl border border-white/5 text-left">
-                      <p className="font-bold text-white mb-3 text-sm uppercase tracking-widest">Kindly send:</p>
-                      <ul className="space-y-3 text-sm">
-                        <li className="flex items-center gap-3">
-                          <div className="w-1.5 h-1.5 rounded-full bg-emerald-neon" />
-                          A short video of your gym (5–10 seconds)
+                  <h2 className="text-3xl md:text-5xl font-bold mb-8 text-white tracking-tight">Application Received</h2>
+                  <div className="space-y-6 text-gray-400 mb-12 max-w-xl mx-auto leading-relaxed text-base md:text-lg">
+                    <p>We've received your inquiry! To guarantee your spot and begin the setup process, please connect with our team on WhatsApp.</p>
+                    <div className="bg-white/[0.03] p-8 rounded-3xl border border-white/5 text-left shadow-inner">
+                      <p className="font-bold text-white mb-6 text-xs uppercase tracking-[0.2em]">Required Verification Step:</p>
+                      <ul className="space-y-4 text-sm font-medium">
+                        <li className="flex items-center gap-4 group">
+                          <div className="w-2 h-2 rounded-full bg-emerald-neon shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
+                          Send a 5-10 second video of your gym facility
                         </li>
-                        <li className="flex items-center gap-3">
-                          <div className="w-1.5 h-1.5 rounded-full bg-emerald-neon" />
-                          Any additional details if required
+                        <li className="flex items-center gap-4 group">
+                          <div className="w-2 h-2 rounded-full bg-emerald-neon shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
+                          Confirm your preferred onboarding date
                         </li>
                       </ul>
                     </div>
-                    <p className="text-sm italic">
-                      Our team will review your request shortly after receiving your message. Please ensure that the video clearly shows your gym setup.
+                    <p className="text-sm italic opacity-60">
+                      Note: Verification helps us maintain a high-quality community of real gym owners.
                     </p>
                   </div>
                   
                   <div className="flex flex-col items-center gap-6">
                     <a 
-                      href={`https://wa.me/+919372284941?text=${encodeURIComponent(`Hi, I just applied for TrackMark Free Setup.\n\nName: ${submittedData?.fullName}\nGym Name: ${submittedData?.gymName}\nPhone: ${submittedData?.phoneNumber}\nCity: ${submittedData?.city}\n\nPlease find my details above. I will send my gym video here for verification.`)}`}
+                      href="https://wa.me/919372284941"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-primary w-full sm:w-auto px-10"
+                      className="btn-primary px-12 py-5"
                     >
                       <MessageCircle className="w-5 h-5" />
-                      Continue on WhatsApp
+                      Secure My Spot on WhatsApp
                     </a>
-                    <p className="text-xs text-gray-500">You will be redirected to WhatsApp to complete the process.</p>
                     <button 
                       onClick={() => setIsSubmitted(false)}
-                      className="text-sm font-bold text-gray-400 hover:text-white transition-colors mt-4"
+                      className="text-xs font-bold text-gray-500 hover:text-white transition-all uppercase tracking-widest py-2 border-b border-transparent hover:border-gray-500"
                     >
-                      ← Back to form
+                      Return to form
                     </button>
                   </div>
                 </motion.div>
               ) : (
                 <>
-                  <div className="text-center mb-16">
-                    <h2 className="text-3xl md:text-5xl font-bold mb-6 tracking-tight text-white">Get Your Free Setup</h2>
-                    <p className="text-gray-400 text-base md:text-lg leading-relaxed max-w-xl mx-auto">
-                      Fill out the form below and our team will reach out to set up your custom gym dashboard.
+                  <div className="max-w-2xl mx-auto mb-16 text-center">
+                    <h2 className="text-3xl md:text-5xl font-bold mb-6 tracking-tight text-white leading-tight">Apply for Your <br/><span className="text-emerald-neon">Free Setup</span> Today</h2>
+                    <p className="text-gray-400 text-base md:text-lg leading-relaxed">
+                      Transform your operations. Join elite facilities using TrackMark to automate their growth.
                     </p>
                   </div>
 
-                  <form ref={formRef} onSubmit={handleFormSubmit} className="space-y-8 max-w-2xl mx-auto">
+                  <form ref={formRef} onSubmit={handleFormSubmit} className="space-y-8 max-w-2xl mx-auto relative z-10">
                     {submissionError && (
                       <motion.div 
                         initial={{ opacity: 0, y: -10 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="p-5 bg-red-500/10 border border-red-500/20 rounded-xl flex items-start gap-4"
+                        className="p-5 bg-red-500/10 border border-red-500/30 rounded-2xl flex items-start gap-4"
                       >
                         <AlertCircle className="text-red-500 w-6 h-6 flex-shrink-0 mt-0.5" />
-                        <p className="text-sm text-red-200">{submissionError}</p>
+                        <p className="text-sm text-red-200 font-medium">{submissionError}</p>
                       </motion.div>
                     )}
                     
-                    <div className="grid md:grid-cols-2 gap-8">
-                      <div className="space-y-2.5">
-                        <label className="text-[11px] font-bold uppercase tracking-widest text-gray-500 ml-1">Full Name</label>
+                    <div className="grid md:grid-cols-2 gap-6 md:gap-10">
+                      <div className="space-y-3">
+                        <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500 ml-1">Full Name</label>
                         <input
                           required
                           type="text"
@@ -1067,8 +1086,8 @@ export default function App() {
                           onChange={(e) => setFormData({...formData, fullName: e.target.value})}
                         />
                       </div>
-                      <div className="space-y-2.5">
-                        <label className="text-[11px] font-bold uppercase tracking-widest text-gray-500 ml-1">Gym Name</label>
+                      <div className="space-y-3">
+                        <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500 ml-1">Gym Name</label>
                         <input
                           required
                           type="text"
@@ -1080,9 +1099,9 @@ export default function App() {
                       </div>
                     </div>
 
-                    <div className="grid md:grid-cols-2 gap-8">
-                      <div className="space-y-2.5">
-                        <label className="text-[11px] font-bold uppercase tracking-widest text-gray-500 ml-1">Phone Number</label>
+                    <div className="grid md:grid-cols-2 gap-6 md:gap-10">
+                      <div className="space-y-3">
+                        <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500 ml-1">Contact Number</label>
                         <input
                           required
                           type="tel"
@@ -1092,8 +1111,8 @@ export default function App() {
                           onChange={(e) => setFormData({...formData, phoneNumber: e.target.value})}
                         />
                       </div>
-                      <div className="space-y-2.5">
-                        <label className="text-[11px] font-bold uppercase tracking-widest text-gray-500 ml-1">City</label>
+                      <div className="space-y-3">
+                        <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500 ml-1">Location / City</label>
                         <input
                           required
                           type="text"
@@ -1105,33 +1124,39 @@ export default function App() {
                       </div>
                     </div>
 
-                    <div className="p-5 bg-white/[0.02] border border-white/5 rounded-2xl">
-                      <p className="text-sm text-gray-400 leading-relaxed">
-                        <span className="text-emerald-neon font-bold">Note:</span> After submission, please send your gym video on WhatsApp for verification. This helps us verify real gym owners and avoid spam.
+                    <div className="p-6 bg-emerald-neon/[0.02] border border-emerald-neon/10 rounded-2xl shadow-inner">
+                      <p className="text-xs md:text-sm text-gray-400 leading-relaxed text-center">
+                        <span className="text-emerald-neon font-bold">Important:</span> To prevent spam, every application requires a quick video verification of the gym facility via WhatsApp after submission.
                       </p>
                     </div>
 
-                    <div className="pt-4">
+                    <div className="pt-6">
                       <button
                         disabled={isSubmitting}
                         type="submit"
-                        className="btn-primary w-full py-5 text-base"
+                        className="btn-primary w-full py-5 text-base md:text-lg"
                       >
                         {isSubmitting ? (
-                          <span className="flex items-center gap-3">
+                          <span className="flex items-center gap-4">
                             <div className="w-5 h-5 border-2 border-black/20 border-t-black rounded-full animate-spin" />
-                            Redirecting to WhatsApp...
+                            Verifying...
                           </span>
                         ) : (
                           <>
-                            Apply for Free Setup
-                            <Send className="w-4 h-4" />
+                            Secure My Free Setup
+                            <ArrowRight className="w-5 h-5" />
                           </>
                         )}
                       </button>
-                      <div className="mt-8 flex items-center justify-center gap-3 text-gray-500">
-                        <ShieldCheck className="w-5 h-5 text-emerald-neon" />
-                        <p className="text-xs font-bold uppercase tracking-widest">Secure & Confidential • No Credit Card Required</p>
+                      <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-gray-500 overflow-hidden">
+                        <div className="flex items-center gap-2 group">
+                          <ShieldCheck className="w-4 h-4 text-emerald-neon/60" />
+                          <p className="text-[9px] font-bold uppercase tracking-widest">End-to-End Encrypted</p>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Zap className="w-4 h-4 text-emerald-neon/60" />
+                          <p className="text-[9px] font-bold uppercase tracking-widest">No Credit Card Required</p>
+                        </div>
                       </div>
                     </div>
                   </form>
@@ -1140,7 +1165,7 @@ export default function App() {
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Final CTA */}
       <section className="section-padding text-center relative overflow-hidden">
@@ -1158,77 +1183,83 @@ export default function App() {
       </section>
 
       {/* Footer */}
-      <footer className="section-padding border-t border-white/5 bg-black relative overflow-hidden">
-        <div className="container-custom">
-          <div className="flex flex-col md:flex-row justify-between items-start gap-16 mb-16">
-            <div className="space-y-4 max-w-md">
-              <div className="flex items-center gap-2.5">
-                <Logo className="w-8 h-8" />
-                <span className="text-lg font-semibold text-white tracking-tight">TrackMark</span>
+      <footer className="py-16 md:py-24 bg-[#050505] border-t border-white/5 relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-emerald-neon/5 blur-[150px] rounded-full pointer-events-none opacity-20" />
+        <div className="container-custom relative z-10">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-16 lg:gap-24 mb-20">
+            <div className="space-y-8">
+              <div className="flex items-center gap-2.5 group cursor-pointer">
+                <Logo className="w-8 h-8 transition-transform duration-500 group-hover:rotate-12" />
+                <span className="text-xl font-bold text-white tracking-tight">TrackMark</span>
               </div>
-              <p className="text-gray-500 text-sm leading-relaxed">
-                The ultimate management system for modern Gym & MMA facilities. Built for owners who demand growth and efficiency.
+              <p className="text-sm text-gray-500 leading-relaxed max-w-xs">
+                Empowering modern fitness facilities with enterprise-grade management tools. Built for scale, engineered for reliability.
               </p>
+              
+              <a 
+                href="https://wa.me/919372284941?text=Hi%20TrackMark%20team%2C%20I%20would%20like%20to%20share%20my%20feedback%20about%20my%20experience."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary py-2.5 px-6 rounded-xl text-[12px] inline-flex items-center gap-2 group/feedback w-fit"
+              >
+                Share Feedback
+                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/feedback:translate-x-1" />
+              </a>
+
+              <div className="flex items-center gap-5">
+                {[
+                  { Icon: MessageCircle, href: "https://wa.me/+919372284941" },
+                  { Icon: Instagram, href: "https://www.instagram.com/trackmark.io" }
+                ].map((social, i) => (
+                  <a key={i} href={social.href} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-500 hover:text-emerald-neon hover:border-emerald-neon/30 hover:bg-emerald-neon/5 transition-all">
+                    <social.Icon className="w-5 h-5" />
+                  </a>
+                ))}
+              </div>
             </div>
             
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-12">
-              <div className="space-y-4">
-                <h5 className="text-xs font-semibold text-white uppercase tracking-wider">Product</h5>
-                <ul className="space-y-2 text-sm text-gray-500">
-                  <li><a href="#features" className="hover:text-white transition-colors">Features</a></li>
-                  <li><a href="#pricing" className="hover:text-white transition-colors">Pricing</a></li>
-                  <li><a href="#benefits" className="hover:text-white transition-colors">Benefits</a></li>
-                </ul>
-              </div>
-              <div className="space-y-4">
-                <h5 className="text-xs font-semibold text-white uppercase tracking-wider">Company</h5>
-                <ul className="space-y-2 text-sm text-gray-500">
-                  <li>
-                    <button 
-                      onClick={() => setActivePanel('privacy')}
-                      className="hover:text-white transition-colors cursor-pointer text-left"
-                    >
-                      Privacy Policy
-                    </button>
-                  </li>
-                  <li>
-                    <button 
-                      onClick={() => setActivePanel('terms')}
-                      className="hover:text-white transition-colors cursor-pointer text-left"
-                    >
-                      Terms of Service
-                    </button>
-                  </li>
-                </ul>
-              </div>
-              <div className="space-y-4">
-                <h5 className="text-xs font-semibold text-white uppercase tracking-wider">Contact</h5>
-                <ul className="space-y-2 text-sm text-gray-500">
-                  <li><a href="https://wa.me/+919372284941?text=Hi%20I%20want%20to%20know%20more%20about%20TrackMark" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">WhatsApp Support</a></li>
-                  <li><a href="mailto:support.trackmark@gmail.com" className="hover:text-white transition-colors">Email Us</a></li>
-                </ul>
-              </div>
+            <div className="lg:pl-10">
+              <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/40 mb-8">Platform</h4>
+              <ul className="space-y-4">
+                <li><a href="#features" className="text-sm text-gray-500 hover:text-white transition-colors">Features</a></li>
+                <li><a href="#pricing" className="text-sm text-gray-500 hover:text-white transition-colors">Pricing</a></li>
+                <li><a href="#faq" className="text-sm text-gray-500 hover:text-white transition-colors">FAQ</a></li>
+              </ul>
+            </div>
+            
+            <div>
+              <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/40 mb-8">Legal</h4>
+              <ul className="space-y-4">
+                <li><button onClick={() => setActivePanel('privacy')} className="text-sm text-gray-500 hover:text-white transition-all text-left">Privacy Policy</button></li>
+                <li><button onClick={() => setActivePanel('terms')} className="text-sm text-gray-500 hover:text-white transition-all text-left">Terms of Service</button></li>
+                <li><button onClick={() => setActivePanel('refund')} className="text-sm text-gray-500 hover:text-white transition-all text-left">Refund Policy</button></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/40 mb-8">Contact</h4>
+              <ul className="space-y-6">
+                <li className="flex items-start gap-3">
+                  <Mail className="w-4 h-4 text-emerald-neon mt-0.5" />
+                  <a href="mailto:support.trackmark@gmail.com" className="text-sm text-gray-500 hover:text-white transition-colors">
+                    support.trackmark@gmail.com
+                  </a>
+                </li>
+                <li className="flex items-start gap-4">
+                  <MapPin className="w-4 h-4 text-emerald-neon mt-0.5" />
+                  <span className="text-sm text-gray-500 leading-relaxed uppercase tracking-widest text-[9px] font-bold">Mumbai, Maharashtra,<br/>India</span>
+                </li>
+              </ul>
             </div>
           </div>
           
-          <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-xs text-gray-600 font-medium tracking-tight">© 2026 TrackMark Systems. All rights reserved.</p>
-            <div className="flex gap-4">
-              {[
-                { Icon: MessageCircle, href: "https://wa.me/+919372284941", label: "WhatsApp" },
-                { Icon: Instagram, href: "https://www.instagram.com/trackmark.io", label: "Instagram" }
-              ].map((social, i) => (
-                <a 
-                  key={i} 
-                  href={social.href} 
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.label}
-                  className="w-10 h-10 flex items-center justify-center rounded-full text-gray-500 hover:text-emerald-neon hover:bg-emerald-neon/10 transition-all duration-300"
-                >
-                  <social.Icon className="w-5 h-5" />
-                </a>
-              ))}
+          <div className="pt-10 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-8">
+            <p className="text-[11px] font-medium text-gray-600 uppercase tracking-widest">
+              © {new Date().getFullYear()} TrackMark Pro. All rights reserved.
+            </p>
+            <div className="flex items-center gap-3 py-2 px-6 rounded-full bg-white/[0.02] border border-white/5 shadow-inner">
+              <div className="w-1.5 h-1.5 rounded-full bg-emerald-neon animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
+              <p className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">System Status: Operational</p>
             </div>
           </div>
         </div>
@@ -1256,8 +1287,8 @@ export default function App() {
               className="fixed top-0 right-0 h-full w-full md:w-[500px] bg-[#050505] border-l border-white/10 z-[9999] shadow-2xl flex flex-col"
             >
               <div className="p-6 border-b border-white/10 flex items-center justify-between shrink-0">
-                <h3 className="text-lg font-semibold text-white">
-                  {activePanel === 'privacy' ? 'Privacy Policy' : 'Terms of Service'}
+                <h3 className="text-lg font-bold text-white tracking-tight uppercase tracking-[0.1em] text-[13px]">
+                  {activePanel === 'privacy' ? 'Privacy Policy' : activePanel === 'refund' ? 'Refund Policy' : 'Terms of Service'}
                 </h3>
                 <button 
                   onClick={() => setActivePanel(null)}
